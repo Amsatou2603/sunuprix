@@ -129,7 +129,7 @@ function ContenuPageDonnees() {
         {/* 3 Top Highlight Cards — données réelles */}
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {/* Card 1: Prédiction du jour (réelle, déjà chargée pour le produit/région sélectionnés) */}
-          <div className="rounded-2xl border border-gray-100 bg-[#F5F5F7] p-4 shadow-sm sm:p-6 flex flex-col justify-between">
+          <div className="min-w-0 rounded-2xl border border-gray-100 bg-[#F5F5F7] p-4 shadow-sm sm:p-6 flex flex-col justify-between">
             <div>
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
                 <Wand2 className="h-5 w-5" strokeWidth={1.75} />
@@ -137,7 +137,7 @@ function ContenuPageDonnees() {
               <p className="mt-4 text-xs font-medium text-gray-500">
                 Prédiction — {produitCourant?.nom ?? "…"} à {regionCourante?.nom ?? "…"}
               </p>
-              <p className="mt-1 text-3xl font-extrabold text-gray-900">
+              <p className="mt-1 text-2xl font-extrabold text-gray-900 lg:text-3xl">
                 {prediction ? `${prediction.prixPredit.toLocaleString("fr-FR")} FCFA` : "Indisponible"}
               </p>
               {prediction?.margeErreurFcfa != null && (
@@ -147,9 +147,9 @@ function ContenuPageDonnees() {
           </div>
 
           {/* Card 2: Alertes actives (réelles) */}
-          <div className="rounded-2xl border-l-4 border-red-500 border-y border-r border-gray-100 bg-[#F5F5F7] p-4 shadow-sm sm:p-6 flex flex-col justify-between">
+          <div className="min-w-0 rounded-2xl border-l-4 border-red-500 border-y border-r border-gray-100 bg-[#F5F5F7] p-4 shadow-sm sm:p-6 flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 text-red-600">
                   <AlertTriangle className="h-5 w-5" strokeWidth={1.75} />
                 </div>
@@ -162,7 +162,7 @@ function ContenuPageDonnees() {
               <p className="mt-4 text-xs font-medium text-gray-500">Alertes de prix</p>
               {utilisateur || chargementInitial ? (
                 <>
-                  <p className="mt-1 text-3xl font-extrabold text-gray-900">
+                  <p className="mt-1 text-2xl font-extrabold text-gray-900 lg:text-3xl">
                     {alertesActives[0] ? alertesActives[0].produit.nom : "Aucune"}
                   </p>
                   {alertesActives[0] && (
@@ -209,7 +209,7 @@ function ContenuPageDonnees() {
 
         {/* Main Content: synthèse régionale + mes alertes (remplace le graphique statique et les "favoris" fictifs) */}
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <div className="rounded-2xl border border-gray-100 bg-[#F5F5F7] p-4 shadow-sm sm:p-6 lg:col-span-7">
+          <div className="min-w-0 rounded-2xl border border-gray-100 bg-[#F5F5F7] p-4 shadow-sm sm:p-6 lg:col-span-7">
             <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
               <h2 className="text-base font-bold text-gray-900">Synthèse par région — {produitCourant?.nom ?? "…"}</h2>
               <Link
@@ -222,7 +222,7 @@ function ContenuPageDonnees() {
             <CartesSynthese snapshots={carte} regionSelectionneeId={regionId} onSelectionner={setRegionId} />
           </div>
 
-          <div className="rounded-2xl border border-gray-100 bg-[#F5F5F7] p-4 shadow-sm sm:p-6 lg:col-span-5">
+          <div className="min-w-0 rounded-2xl border border-gray-100 bg-[#F5F5F7] p-4 shadow-sm sm:p-6 lg:col-span-5">
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-base font-bold text-gray-900">Mes alertes</h2>
               <Link
@@ -306,20 +306,20 @@ function ContenuPageDonnees() {
               </div>
 
               <div className="grid grid-cols-1 gap-6 lg:grid-cols-[400px_1fr]">
-                <div className="carte">
+                <div className="carte min-w-0">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-gray-500 mb-3">
                     Carte Régionale — {produitCourant?.nom ?? "…"}
                   </h3>
                   <CarteRegions snapshots={carte} regionSelectionneeId={regionId} onSelectionner={setRegionId} />
                 </div>
 
-                <div className="carte">
+                <div className="carte min-w-0">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                     <h3 className="text-xs font-bold uppercase tracking-wider text-gray-500">
                       Évolution — {produitCourant?.nom ?? "…"} à {regionCourante?.nom ?? "…"}
                     </h3>
                     {prediction && (
-                      <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">
+                      <span className="max-w-full rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">
                         Prédit : {prediction.prixPredit.toLocaleString("fr-FR")} FCFA
                         {prediction.margeErreurFcfa != null ? ` (± ${Math.round(prediction.margeErreurFcfa)})` : ""}
                       </span>

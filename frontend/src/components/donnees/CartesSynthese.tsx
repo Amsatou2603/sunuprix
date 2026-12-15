@@ -8,10 +8,20 @@ interface ProprietesCartesSynthese {
   snapshots: SnapshotRegion[];
   regionSelectionneeId: string | null;
   onSelectionner: (regionId: string) => void;
+  /**
+   * "compacte" (par défaut) pour les panneaux latéraux (ex. /donnees, max 3 colonnes) ;
+   * "etendue" pour les sections pleine largeur (ex. /donnees/details, jusqu'à 5 colonnes).
+   */
+  disposition?: "compacte" | "etendue";
 }
 
 /** Cartes de synthèse par région pour le produit sélectionné : dernier prix connu et variation mensuelle. */
-export function CartesSynthese({ snapshots, regionSelectionneeId, onSelectionner }: ProprietesCartesSynthese) {
+export function CartesSynthese({
+  snapshots,
+  regionSelectionneeId,
+  onSelectionner,
+  disposition = "compacte",
+}: ProprietesCartesSynthese) {
   if (snapshots.length === 0) {
     return (
       <EtatVide
@@ -23,7 +33,12 @@ export function CartesSynthese({ snapshots, regionSelectionneeId, onSelectionner
   }
 
   return (
-    <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
+    <div
+      className={clsx(
+        "grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:grid-cols-3",
+        disposition === "etendue" && "lg:grid-cols-5",
+      )}
+    >
       {snapshots.map((snapshot) => {
         const selectionnee = snapshot.regionId === regionSelectionneeId;
         return (
@@ -32,15 +47,19 @@ export function CartesSynthese({ snapshots, regionSelectionneeId, onSelectionner
             type="button"
             onClick={() => onSelectionner(snapshot.regionId)}
             className={clsx(
-              "carte min-w-0 text-left transition-shadow hover:shadow-md !p-3 sm:!p-6",
+              "carte flex h-full min-w-0 flex-col justify-between gap-2.5 overflow-hidden text-left transition-shadow hover:shadow-md !p-3.5 sm:!p-4",
               selectionnee && "ring-2 ring-primary",
             )}
           >
-            <p className="text-xs font-medium uppercase tracking-wide text-header/50">{snapshot.region}</p>
-            <p className="mt-1 text-lg font-bold text-header">
-              {snapshot.prixActuelFcfa != null ? `${snapshot.prixActuelFcfa.toLocaleString("fr-FR")} FCFA` : "Aucune donnée"}
-            </p>
-            <div className="mt-2">
+            <div className="min-w-0">
+              <p className="truncate text-[11px] font-semibold uppercase tracking-wide text-header/50 sm:text-xs">
+                {snapshot.region}
+              </p>
+              <p className="mt-1 text-base font-bold leading-snug text-header sm:text-lg">
+                {snapshot.prixActuelFcfa != null ? `${snapshot.prixActuelFcfa.toLocaleString("fr-FR")} FCFA` : "Aucune donnée"}
+              </p>
+            </div>
+            <div className="min-w-0 max-w-full">
               <BadgeVariation valeur={snapshot.variationMensuellePourcent} suffixe="ce mois" />
             </div>
           </button>

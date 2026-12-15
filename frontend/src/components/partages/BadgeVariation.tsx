@@ -14,7 +14,7 @@ interface ProprietesBadgeVariation {
 export function BadgeVariation({ valeur, suffixe }: ProprietesBadgeVariation) {
   if (valeur === null) {
     return (
-      <span className="inline-flex items-center rounded-full bg-black/5 px-2.5 py-0.5 text-xs font-semibold text-header/50">
+      <span className="inline-flex max-w-full items-center rounded-full bg-black/5 px-2 py-0.5 text-[11px] font-semibold leading-tight text-header/50 sm:px-2.5 sm:text-xs">
         Pas d&apos;historique
       </span>
     );
@@ -23,7 +23,11 @@ export function BadgeVariation({ valeur, suffixe }: ProprietesBadgeVariation) {
   const hausse = valeur >= 0;
   const fleche = valeur === 0 ? "→" : hausse ? "↑" : "↓";
   return (
-    <span className={`whitespace-nowrap !px-2 !text-[11px] sm:!px-2.5 sm:!text-xs ${hausse ? "badge-hausse" : "badge-baisse"}`}>
+    <span
+      className={`max-w-full leading-tight !px-2 !text-[11px] sm:!px-2.5 sm:!text-xs ${
+        hausse ? "badge-hausse" : "badge-baisse"
+      }`}
+    >
       {fleche} {hausse && valeur > 0 ? "+" : ""}
       {valeur}%{suffixe ? ` ${suffixe}` : ""}
     </span>

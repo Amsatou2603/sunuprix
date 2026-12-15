@@ -134,7 +134,12 @@ function ContenuDetailsDonnees() {
               <h2 className="mb-3 text-xs font-bold uppercase tracking-wider text-gray-500">
                 Comparaison régionale — {produitCourant?.nom ?? "…"}
               </h2>
-              <CartesSynthese snapshots={carte} regionSelectionneeId={regionId} onSelectionner={setRegionId} />
+              <CartesSynthese
+                snapshots={carte}
+                regionSelectionneeId={regionId}
+                onSelectionner={setRegionId}
+                disposition="etendue"
+              />
             </div>
 
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-[380px_1fr]">
